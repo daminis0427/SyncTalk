@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h2 class="text-center mb-4">
+
+                        📝 Register
+
+                    </h2>
+
+                    <form method="POST" novalidate>
+
+                        {% csrf_token %}
+
+                        <!-- Username -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Username
+
+                            </label>
+
+                            {{ form.username }}
+
+                            <div class="invalid-feedback">
+
+                                Please enter a username.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Email -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Email
+
+                            </label>
+
+                            {{ form.email }}
+
+                            <div class="invalid-feedback">
+
+                                Please enter a valid email.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Password -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Password
+
+                            </label>
+
+                            {{ form.password1 }}
+
+                            <div class="invalid-feedback">
+
+                                Password is required.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Confirm Password -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Confirm Password
+
+                            </label>
+
+                            {{ form.password2 }}
+
+                            <div class="invalid-feedback">
+
+                                Passwords must match.
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="btn btn-success w-100">
+
+                            Register
+
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center">
+
+                        Already have an account?
+
+                        <a href="{% url 'login' %}">
+
+                            Login
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Git
+.git/
+
+# SQLite
+db.sqlite3
+
+# Media Uploads
+media/chat_files/*
+media/profile_pictures/*
+
+!media/chat_files/.gitkeep
+!media/profile_pictures/.gitkeep
+
+# Static Collection
+staticfiles/
+
+# Environment Variables
+.env
+
+# OS Files
+Thumbs.db
+desktop.ini

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <div class="text-center">
+
+        <img
+            src="{{ profile.profile_image.url }}"
+            width="180"
+            height="180"
+            class="rounded-circle border"
+        >
+
+        <h3 class="mt-3">
+
+            {{ request.user.username }}
+
+        </h3>
+
+    </div>
+
+    <hr>
+
+    <h5>Bio</h5>
+
+    <p>
+
+        {{ profile.bio|default:"No bio added." }}
+
+    </p>
+
+    <h5>Joined</h5>
+
+    <p>
+
+        {{ profile.joined_date|date:"d M Y" }}
+
+    </p>
+
+    <a
+        href="{% url 'edit_profile' %}"
+        class="btn btn-primary"
+    >
+
+        Edit Profile
+
+    </a>
+
+</div>
+
+{% endblock %}

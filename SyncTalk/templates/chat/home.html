@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Chat Rooms</h2>
+
+<div class="card p-3 mb-4">
+
+    <div class="mb-4">
+
+        <input
+            type="text"
+            id="search-room"
+            class="form-control"
+            placeholder="Search Room...">
+
+    </div>
+
+    <h4>Create Room</h4>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn btn-primary">
+
+            Create Room
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card p-3">
+
+    <h4>Available Rooms</h4>
+
+    {% if rooms %}
+
+        <ul class="list-group" id="room-list">
+
+            {% for room in rooms %}
+
+            <li
+                class="list-group-item d-flex justify-content-between room-item"
+                data-room="{{ room.name|lower }}">
+                <span>
+
+                    <div>
+
+                        <strong>
+
+                            {{ room.name }}
+
+                        </strong>
+
+                        <br>
+
+                        <small>
+
+                            Created by
+
+                            {{ room.created_by.username }}
+
+                        </small>
+
+                    </div>
+
+                </span>
+
+                <a href="{% url 'room' room.name %}" class="btn btn-success">
+                    Join
+                </a>
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <div
+            id="no-room-found"
+            class="text-center text-muted mt-3"
+            style="display:none;">
+
+            No matching rooms found.
+
+        </div>
+
+    {% else %}
+
+        <p>No Rooms Available</p>
+
+    {% endif %}
+
+</div>
+
+{% load static %}
+
+<script src="{% static 'js/home.js' %}"></script>
+
+{% endblock %}

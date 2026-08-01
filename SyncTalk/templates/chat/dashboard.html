@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">
+
+        📊 Chat Dashboard
+
+    </h2>
+
+    <div class="row">
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card shadow text-center p-3">
+
+                <h4>👥 Users</h4>
+
+                <h2>{{ total_users }}</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card dashboard-card border-success">
+
+                <div class="card-body text-center">
+
+                    <h1>💬</h1>
+
+                    <h5>Total Messages</h5>
+
+                    <h2>{{ total_messages }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card dashboard-card border-warning">
+
+                <div class="card-body text-center">
+
+                    <h1>🏠</h1>
+
+                    <h5>Total Rooms</h5>
+
+                    <h2>{{ total_rooms }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card dashboard-card border-danger">
+
+                <div class="card-body text-center">
+
+                    <h1>📁</h1>
+
+                    <h5>Shared Files</h5>
+
+                    <h2>{{ total_files }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card dashboard-card border-info">
+
+                <div class="card-body text-center">
+
+                    <h1>🟢</h1>
+
+                    <h5>Online Users</h5>
+
+                    <h2>{{ online_users }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card shadow text-center p-3">
+
+                <h4>📅 Today's Messages</h4>
+
+                <h2>{{ today_messages }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <!-- Most Active User -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow analytics-card">
+
+            <div class="card-body">
+
+                <h4>
+
+                    👤 Most Active User
+
+                </h4>
+
+                {% if most_active_user %}
+
+                    <h3>
+
+                        {{ most_active_user.username }}
+
+                    </h3>
+
+                    <p>
+
+                        {{ most_active_user.total_messages }}
+
+                        Messages
+
+                    </p>
+
+                {% else %}
+
+                    <p>No users found.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Today's Messages -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow analytics-card">
+
+            <div class="card-body">
+
+                <h4>
+
+                    📅 Today's Messages
+
+                </h4>
+
+                <h2>
+
+                    {{ today_messages }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Rooms -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow analytics-card">
+
+            <div class="card-body">
+
+                <h4>
+
+                    🆕 Recent Rooms
+
+                </h4>
+
+                <ul class="list-group">
+
+                    {% for room in recent_rooms %}
+
+                        <li class="list-group-item">
+
+                            {{ room.name }}
+
+                        </li>
+
+                    {% empty %}
+
+                        <div class="text-center p-4">
+
+                            <h1>
+
+                                🏠
+
+                            </h1>
+
+                            <p>
+
+                                No chat rooms have been created yet.
+
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <!-- Top Rooms -->
+
+    <div class="col-md-6">
+
+        <div class="card analytics-card shadow">
+
+            <div class="card-body">
+
+                <h4>🏆 Top 5 Active Rooms</h4>
+
+                <ol class="list-group list-group-numbered">
+
+                    {% for room in top_rooms %}
+
+                    <li class="list-group-item d-flex justify-content-between">
+
+                        {{ room.name }}
+
+                        <span class="badge bg-primary">
+
+                            {{ room.total_messages }}
+
+                        </span>
+
+                    </li>
+
+                    {% empty %}
+
+                        <div class="text-center p-4">
+
+                            <h1>
+
+                                📊
+
+                            </h1>
+
+                            <p>
+
+                                No room statistics available yet.
+
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </ol>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Top Users -->
+
+    <div class="col-md-6">
+
+        <div class="card analytics-card shadow">
+
+            <div class="card-body">
+
+                <h4>👑 Top 5 Active Users</h4>
+
+                <ol class="list-group list-group-numbered">
+
+                    {% for user in top_users %}
+
+                    <li class="list-group-item d-flex justify-content-between">
+
+                        {{ user.username }}
+
+                        <span class="badge bg-success">
+
+                            {{ user.total_messages }}
+
+                        </span>
+
+                    </li>
+
+                    {% empty %}
+
+                        <div class="text-center p-4">
+
+                            <h1>
+
+                                👤
+
+                            </h1>
+
+                            <p>
+
+                                No user activity available.
+
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </ol>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card analytics-card shadow mt-4">
+
+    <div class="card-body">
+
+        <h4>📊 Messages Per Day</h4>
+
+        <canvas id="messageChart"></canvas>
+
+    </div>
+
+</div>
+
+<div class="card analytics-card shadow mt-4">
+
+    <div class="card-body">
+
+        <h4>📈 Project Overview</h4>
+
+        <canvas id="overviewChart"></canvas>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+/* global Chart */
+const chartLabels = JSON.parse('{{ chart_labels|escapejs }}');
+const chartValues = JSON.parse('{{ chart_values|escapejs }}');
+const overviewLabels = JSON.parse('{{ overview_labels|escapejs }}');
+const overviewValues = JSON.parse('{{ overview_values|escapejs }}');
+
+const messageCanvas = document.getElementById("messageChart");
+const overviewCanvas = document.getElementById("overviewChart");
+
+if (messageCanvas) {
+    const messageCtx = messageCanvas.getContext("2d");
+    new Chart(messageCtx, {
+        type: "bar",
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: "Messages",
+                data: chartValues,
+                backgroundColor: "rgba(37, 99, 235, 0.7)",
+                borderColor: "rgba(37, 99, 235, 1)",
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+if (overviewCanvas) {
+    const overviewCtx = overviewCanvas.getContext("2d");
+    new Chart(overviewCtx, {
+        type: "pie",
+        data: {
+            labels: overviewLabels,
+            datasets: [{
+                data: overviewValues,
+                backgroundColor: [
+                    "#2563eb",
+                    "#10b981",
+                    "#f59e0b",
+                    "#ef4444"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

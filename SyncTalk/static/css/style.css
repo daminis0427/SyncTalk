@@ -1,0 +1,1363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Primary & Secondary Accent Colors (Warm Wood & Earth Tones) */
+    --primary: #9a6b43;              /* Warm Walnut / Timber Brown */
+    --primary-contrast: #ffffff;     /* White text on primary buttons & bubbles */
+    --secondary: #b8860b;            /* Warm Amber Accent for hovers & highlights */
+    
+    /* Backgrounds */
+    --bg: #f8f6f0;                   /* Soft warm beige page background */
+    --card-bg: #ffffff;              /* Clean crisp white cards */
+    --chat-bg: #f3efe6;              /* Soft oat/sandy chat area */
+    
+    /* Text & Muted Colors */
+    --text: #2c2523;                 /* Deep Espresso / Charcoal text for contrast */
+    --muted: #7c7267;                /* Warm taupe for muted text */
+    
+    /* Borders */
+    --border: rgba(154, 107, 67, 0.2);      /* Soft timber-tinted border */
+    --border-weak: rgba(154, 107, 67, 0.1); /* Very subtle beige border */
+    
+    /* Toolbars & Attachments */
+    --tool-bg: #ebe5d8;              /* Warm beige / parchment for tools */
+    --tool-color: #3d2b1f;           /* Deep wood brown text on tools */
+    --attachment-bg: rgba(154, 107, 67, 0.15); /* Soft beige tint for attachments */
+    --attachment-other-bg: #e2dacd;
+    
+    /* Navigation Bar (Beige / Wood Gradient) */
+    --navbar-bg: linear-gradient(135deg, #f5efe6 0%, #e8decb 100%);
+    --navbar-text: #3d2b1f;
+    --navbar-button-border: rgba(61, 43, 31, 0.2);
+    --navbar-button-hover: rgba(61, 43, 31, 0.08);
+    
+    /* Shadow */
+    --shadow: 0 10px 30px rgba(61, 43, 31, 0.08);
+}
+
+html[data-theme="dark"]{
+    --bg: #060816;
+    --text: #e8edf7;
+    --card-bg: #10172a;
+    --chat-bg: #0b1326;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-weak: rgba(255, 255, 255, 0.05);
+    --primary: #5b7cff;
+    --primary-contrast: #ffffff;
+    --secondary: #22d3ee;
+    --muted: #94a3b8;
+    --tool-bg: #172033;
+    --tool-color: #dbeafe;
+    --attachment-bg: rgba(91, 124, 255, 0.18);
+    --attachment-other-bg: #172033;
+    --navbar-bg: linear-gradient(135deg, #020617 0%, #111827 100%);
+    --navbar-text: #ffffff;
+    --navbar-button-border: rgba(255, 255, 255, 0.3);
+    --navbar-button-hover: rgba(255, 255, 255, 0.15);
+    --shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+}
+
+/* ============================================
+   GLOBAL THEME APPLICATION
+   ============================================ */
+
+html {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    transition: background-color 180ms ease, color 180ms ease;
+    min-height: 100vh;
+}
+
+main,
+.container,
+.container-fluid,
+.row,
+.col,
+.col-1,
+.col-2,
+.col-3,
+.col-4,
+.col-5,
+.col-6,
+.col-7,
+.col-8,
+.col-9,
+.col-10,
+.col-11,
+.col-12 {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+/* Ensure page-level containers stay dark */
+body > .container,
+body > .container-fluid {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+}
+
+/* ============================================
+   NAVBAR STYLING
+   ============================================ */
+
+.navbar {
+    background: var(--navbar-bg) !important;
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    color: var(--navbar-text) !important;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.navbar a {
+    color: var(--navbar-text) !important;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.navbar a:hover {
+    color: var(--secondary) !important;
+}
+
+.navbar .btn-outline-light {
+    color: var(--navbar-text) !important;
+    border-color: var(--navbar-button-border);
+    transition: all 180ms ease;
+}
+
+.navbar .btn-outline-light:hover {
+    background: var(--navbar-button-hover);
+    border-color: rgba(15, 23, 42, 0.28);
+    color: var(--navbar-text) !important;
+}
+
+#theme-toggle {
+    font-size: 16px;
+    padding: 4px 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ============================================
+   BOOTSTRAP OVERRIDES - FORMS
+   ============================================ */
+
+input,
+textarea,
+select,
+.form-control,
+.form-select {
+    background-color: var(--card-bg) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--card-bg) !important;
+    color: var(--text) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25) !important;
+}
+
+/* Card and List Group */
+.card,
+.card-body,
+.card-header,
+.card-footer,
+.list-group-item,
+.form-control,
+.form-select,
+.input-group-text,
+.dropdown-menu,
+.table,
+.chat-composer,
+.chat-box,
+.modal-content,
+.auth-card,
+.form-card,
+.profile-card,
+.user-card,
+.room-card,
+.channel-card,
+.room-item {
+    background-color: var(--card-bg) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.table {
+    color: var(--text);
+}
+
+.table thead {
+    background-color: var(--tool-bg);
+    color: var(--text);
+}
+
+.table tbody tr:hover {
+    background-color: var(--attachment-bg);
+}
+
+.table-bordered,
+.table-bordered > * > * {
+    border-color: var(--border) !important;
+}
+
+/* Link Colors */
+a,
+.link {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+a:hover,
+.link:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+.text-white {
+    color: #ffffff !important;
+}
+
+/* Badge & Label Styles */
+.badge,
+.label {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.badge-secondary {
+    background-color: var(--secondary);
+}
+
+/* Alert Styles */
+.alert {
+    background-color: var(--card-bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.alert-info {
+    background-color: rgba(91, 124, 255, 0.15);
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+/* Bootstrap Utilities Override */
+.bg-light,
+.bg-white,
+.bg-body,
+.bg-transparent {
+    background-color: var(--card-bg) !important;
+}
+
+.bg-dark,
+.bg-secondary {
+    background-color: var(--tool-bg) !important;
+}
+
+.text-dark {
+    color: var(--text) !important;
+}
+
+.text-light,
+.text-white {
+    color: #ffffff !important;
+}
+
+.border {
+    border-color: var(--border) !important;
+}
+
+.border-top,
+.border-bottom,
+.border-start,
+.border-end {
+    border-color: var(--border) !important;
+}
+
+/* Button Styles */
+.btn {
+    border-color: var(--border);
+    transition: all 180ms ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+    background-color: rgba(67, 97, 238, 0.85);
+    border-color: rgba(67, 97, 238, 0.85);
+}
+
+.btn-secondary {
+    background-color: var(--tool-bg);
+    border-color: var(--border);
+    color: var(--tool-color);
+}
+
+.btn-secondary:hover,
+.btn-secondary:active {
+    background-color: var(--attachment-bg);
+    border-color: var(--border);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.btn-outline-light {
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.5);
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.2);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border) !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.dropdown-item {
+    color: var(--text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+    background-color: var(--attachment-bg);
+    color: var(--text);
+}
+
+.dropdown-divider {
+    border-color: var(--border);
+}
+
+/* Modal Styles */
+.modal-header {
+    background-color: var(--card-bg);
+    border-color: var(--border);
+}
+
+.modal-body {
+    background-color: var(--card-bg);
+}
+
+.modal-footer {
+    background-color: var(--card-bg);
+    border-color: var(--border);
+}
+
+.close,
+.btn-close {
+    filter: invert(var(--text-invert, 0));
+}
+
+html[data-theme="dark"] .btn-close {
+    filter: brightness(0.8) invert(1);
+}
+
+/* List Group */
+.list-group-item {
+    background-color: var(--card-bg);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.list-group-item:hover {
+    background-color: var(--attachment-bg);
+}
+
+.list-group-item.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--attachment-bg);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* ============================================
+   CHAT-SPECIFIC STYLING
+   ============================================ */
+
+.chat-box{
+
+    height:500px;
+    overflow-y:auto;
+    padding:15px;
+    background:var(--chat-bg);
+    border:1px solid var(--border);
+}
+
+.my-message{
+
+    text-align:right;
+    margin-bottom:15px;
+}
+
+.other-message{
+
+    margin-bottom:15px;
+}
+
+.my-message .message,
+.other-message .message{
+
+    display:inline-block;
+
+    padding:10px 15px;
+
+    border-radius:15px;
+
+    max-width:300px;
+
+    min-width:60px;
+
+    word-wrap:break-word;
+
+    white-space:normal;
+}
+
+
+.my-message .message{
+
+    background:var(--primary);
+    color:var(--primary-contrast);
+}
+
+.other-message .message{
+
+    background:var(--card-bg);
+    color:var(--text);
+}
+
+.message-attachment{
+    margin-top:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.attachment-name{
+    font-size:13px;
+    word-break:break-all;
+}
+
+.attachment-action{
+    display:inline-flex;
+    align-items:center;
+    padding:6px 10px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:600;
+    background:var(--attachment-bg);
+    color:inherit;
+}
+
+.attachment-action:hover{
+    opacity:0.9;
+}
+
+.attachment-open,
+.attachment-view,
+.attachment-download{
+    margin-right:6px;
+}
+
+.attachment-download{
+    background:var(--attachment-bg);
+}
+
+.other-message .attachment-action{
+    background:var(--attachment-other-bg);
+    color:var(--text);
+}
+
+small{
+    display:block;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.system-message{
+
+    text-align:center;
+
+    color:var(--muted);
+
+    font-size:14px;
+
+    margin:12px 0;
+
+    font-style:italic;
+}
+
+.dropdown button{
+
+    border:none;
+
+    background:transparent;
+
+    font-size:18px;
+
+}
+
+.dropdown button:hover{
+    background:var(--attachment-bg);
+    border-radius:50%;
+}
+
+.typing-status{
+    height:25px;
+    color:var(--muted);
+    font-style:italic;
+}
+
+.chat-composer{
+    padding:10px 12px 8px;
+    background:var(--card-bg);
+    border:1px solid var(--border-weak);
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.chat-input-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.chat-tools{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex:0 0 auto;
+}
+
+.chat-tool-button{
+    width:38px;
+    height:38px;
+    padding:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    background:var(--tool-bg);
+    color:var(--tool-color);
+    border-radius:10px;
+    font-size:18px;
+}
+
+.chat-tool-button:hover{
+    background:var(--attachment-bg);
+}
+
+.emoji-picker-wrap{
+    position:relative;
+    flex:0 0 auto;
+}
+
+.chat-entry{
+    flex:1 1 auto;
+    min-width:0;
+}
+
+.chat-message-input{
+    height:38px;
+    border:0;
+    box-shadow:none;
+    background:transparent;
+    padding:0 6px;
+}
+
+.chat-message-input:focus{
+    box-shadow:none;
+    background:transparent;
+}
+
+.chat-send-button{
+    height:38px;
+    padding:0 16px;
+    border-radius:10px;
+    flex:0 0 auto;
+    font-weight:600;
+}
+
+.file-name{
+    min-height:18px;
+    margin-top:6px;
+    padding-left:44px;
+    font-size:12px;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.emoji-picker{
+    position:absolute;
+    bottom:calc(100% + 8px);
+    left:0;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:6px;
+    width:208px;
+    padding:10px;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index:20;
+}
+
+.emoji-option{
+    border:0;
+    background:#f8f9fa;
+    border-radius:6px;
+    padding:6px 0;
+    font-size:20px;
+    line-height:1;
+}
+
+.emoji-option:hover{
+    background:var(--attachment-bg);
+}
+
+/* ============================================
+   FORM PAGES STYLING (Login, Register, Profile)
+   ============================================ */
+
+.form-container,
+.auth-container,
+.profile-container {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.form-card,
+.auth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.form-group label,
+.form-label {
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-text,
+.form-helper {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* Profile Card Styles */
+.profile-card,
+.user-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.profile-header,
+.user-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.profile-info,
+.user-info {
+    color: var(--text);
+}
+
+.profile-info label,
+.user-info label {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Room/Channel List */
+.room-card,
+.channel-card,
+.room-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: all 180ms ease;
+    cursor: pointer;
+}
+
+.room-card:hover,
+.channel-card:hover,
+.room-item:hover {
+    background: var(--attachment-bg);
+    transform: translateX(4px);
+    box-shadow: var(--shadow);
+}
+
+.room-title,
+.channel-title {
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.room-desc,
+.channel-desc {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* Online Users List */
+.users-list,
+.members-list {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.users-list .list-group-item,
+.members-list .list-group-item {
+    background: var(--card-bg);
+    border-color: var(--border-weak);
+    color: var(--text);
+}
+
+.users-list .list-group-item:hover,
+.members-list .list-group-item:hover {
+    background: var(--attachment-bg);
+}
+
+.online-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 8px;
+}
+
+/* Header Styles */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: -15px;
+    margin-bottom: 20px;
+}
+
+/* Table Styles */
+.table-responsive {
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+/* Pagination */
+.pagination .page-link {
+    background-color: var(--card-bg);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--attachment-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Tooltip & Popover */
+.tooltip-inner {
+    background-color: var(--card-bg);
+    color: var(--text);
+}
+
+.popover {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+}
+
+.popover-header {
+    background-color: var(--tool-bg);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.popover-body {
+    color: var(--text);
+}
+
+/* Image Styles */
+img {
+    opacity: 0.95;
+}
+
+img:hover {
+    opacity: 1;
+}
+
+/* Profile Image */
+.rounded-circle,
+.avatar,
+.profile-avatar {
+    border: 2px solid var(--border);
+    transition: all 180ms ease;
+}
+
+.rounded-circle:hover,
+.avatar:hover,
+.profile-avatar:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+@media (max-width: 576px){
+
+    .chat-composer{
+        padding:10px;
+    }
+
+    .chat-input-bar{
+        align-items:stretch;
+        flex-wrap:wrap;
+    }
+
+    .chat-tools{
+        width:auto;
+    }
+
+    .chat-entry{
+        min-width:0;
+        flex:1 1 100%;
+        order:1;
+    }
+
+    .chat-send-button{
+        order:2;
+        margin-left:auto;
+    }
+
+    .file-name{
+        padding-left:4px;
+    }
+}
+
+
+/* Theme specific styles are handled via CSS variables declared at the top.
+   Dark-mode legacy classes were removed to avoid conflicts. */
+
+/* Buttons */
+
+.dark-mode .btn-outline-secondary{
+
+    border-color:#666;
+
+    color:white;
+
+}
+
+.dark-mode .btn-outline-secondary:hover{
+
+    background:#444;
+
+}
+
+/* Dropdown */
+
+.dark-mode .dropdown-menu{
+
+    background:#222;
+
+}
+
+.dark-mode .dropdown-item{
+
+    color:white;
+
+}
+
+.dark-mode .dropdown-item:hover{
+
+    background:#444;
+
+}
+
+/* Scrollbar */
+
+.dark-mode ::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+.dark-mode ::-webkit-scrollbar-track{
+
+    background:#1a1a1a;
+
+}
+
+.dark-mode ::-webkit-scrollbar-thumb{
+
+    background:#555;
+
+    border-radius:10px;
+
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover{
+
+    background:#777;
+
+}
+
+/* Links */
+
+.dark-mode a{
+
+    color:#66b3ff;
+
+}
+
+/* ======================================
+        SMOOTH TRANSITIONS
+====================================== */
+
+body,
+.card,
+.navbar,
+.list-group-item,
+.message,
+.chat-box,
+input,
+textarea,
+button,
+.dropdown-menu,
+.dropdown-item,
+a,
+img{
+    transition: all .25s ease;
+}
+
+/* ======================================
+        CARD HOVER
+====================================== */
+
+.card{
+
+    transition:transform .3s ease,
+               box-shadow .3s ease;
+
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+}
+
+/* ======================================
+        BUTTON HOVER
+====================================== */
+
+.btn{
+
+    transition:all .25s ease;
+
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+    filter:brightness(1.03);
+}
+
+/* ======================================
+        PROFILE IMAGE
+====================================== */
+
+.rounded-circle{
+
+    transition:transform .3s ease;
+
+}
+
+.rounded-circle:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* ======================================
+        ROOM HOVER
+====================================== */
+
+.room-item{
+
+    cursor:pointer;
+
+}
+
+.room-item:hover{
+
+    transform:translateX(6px);
+
+}
+
+/* ======================================
+        CHAT MESSAGE ANIMATION
+====================================== */
+
+.my-message,
+.other-message{
+
+    animation:fadeIn .25s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ======================================
+        INPUT FOCUS
+====================================== */
+
+input:focus,
+textarea:focus{
+
+    box-shadow:0 0 10px rgba(13,110,253,.35);
+
+}
+
+/* ======================================
+        DASHBOARD CARDS
+====================================== */
+
+.dashboard-card{
+
+    border-width:3px;
+
+    transition:.3s;
+
+    border-radius:15px;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.dashboard-card h1{
+
+    font-size:45px;
+
+    margin-bottom:10px;
+
+}
+
+.dashboard-card h2{
+
+    font-weight:bold;
+
+}
+
+.dashboard-card h5{
+
+    color:#666;
+
+}
+
+.dark-mode .dashboard-card h5{
+
+    color:#ccc;
+
+}
+
+
+/* ======================================
+        ANALYTICS CARDS
+====================================== */
+
+.analytics-card{
+
+    border-radius:15px;
+
+}
+
+.analytics-card h4{
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+
+}
+
+/* ======================================
+        RANKING LIST
+====================================== */
+
+.analytics-card ol{
+
+    margin-top:15px;
+
+}
+
+.analytics-card .list-group-item{
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.analytics-card .list-group-item:hover{
+
+    transform:translateX(6px);
+
+}
+
+.analytics-card .badge{
+
+    font-size:14px;
+
+}
+
+
+/* ======================================
+        CHART
+====================================== */
+
+#messageChart,
+#overviewChart {
+    display: block;
+    width: 100% !important;
+    min-height: 320px !important;
+    max-height: 350px !important;
+}
+
+#messageChart {
+    height: 350px !important;
+}
+
+#overviewChart {
+    height: 350px !important;
+}
+
+/* ======================================
+        LOADING SCREEN
+====================================== */
+
+#loading-screen{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    transition:opacity .3s ease;
+
+}
+
+/* Dark Mode */
+
+.dark-mode #loading-screen{
+
+    background:#121212;
+
+    color:white;
+
+}
+
+/* ======================================
+        TOAST
+====================================== */
+
+.toast{
+
+    border-radius:12px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+}
+
+/* ======================================
+        FORM VALIDATION
+====================================== */
+
+.was-validated .form-control:valid{
+
+    border:2px solid #198754;
+
+}
+
+.was-validated .form-control:invalid{
+
+    border:2px solid #dc3545;
+
+}
+
+.was-validated .form-control:focus{
+
+    box-shadow:none;
+
+}
+
+/* ======================================
+        EMPTY STATES
+====================================== */
+
+.empty-state{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#6c757d;
+
+}
+
+.empty-state h1{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+}
+
+.dark-mode .empty-state{
+
+    color:#bdbdbd;
+
+}

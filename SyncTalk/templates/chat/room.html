@@ -1,0 +1,386 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div
+    class="card shadow"
+    id="chat-room"
+    data-room="{{ room_name }}"
+    data-username="{{ request.user.username }}"
+>
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Room : {{ room_name }}</h4>
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            <h5>🟢 Online Users</h5>
+            <ul id="online-users" class="list-group"></ul>
+        </div>
+
+        <div id="chat-box" class="chat-box">
+
+            {% for msg in messages %}
+
+                {% if msg.user == request.user %}
+
+                    <div
+                        class="my-message d-flex justify-content-end mb-3"
+                        id="chat-message-{{ msg.id }}">
+
+                        <div class="me-2 text-end">
+
+                            <div class="dropdown">
+
+                                <button
+                                    class="btn btn-sm btn-light"
+                                    data-bs-toggle="dropdown">
+
+                                    ⋮
+
+                                </button>
+
+                                <ul class="dropdown-menu">
+
+                                    <li>
+
+                                        <button
+                                            class="dropdown-item edit-message"
+                                            data-id="{{ msg.id }}">
+
+                                            ✏ Edit
+
+                                        </button>
+
+                                    </li>
+
+                                    <li>
+
+                                        <button
+                                            class="dropdown-item text-danger delete-message"
+                                            data-id="{{ msg.id }}">
+
+                                            🗑 Delete
+
+                                        </button>
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                            <div
+                                class="message"
+                                id="message-{{ msg.id }}"
+                                data-edited="{% if msg.is_edited %}true{% else %}false{% endif %}"
+                                data-attachment-url="{% with attachment=msg.attachments.first %}{% if attachment %}{{ attachment.file.url }}{% endif %}{% endwith %}"
+                                data-attachment-name="{% with attachment=msg.attachments.first %}{% if attachment %}{{ attachment.file.name|cut:'chat_files/' }}{% endif %}{% endwith %}"
+                            >
+
+                                {% if msg.message %}
+
+                                    {{ msg.message }}
+
+                                {% endif %}
+
+                                {% for attachment in msg.attachments.all %}
+
+                                    <div class="message-attachment">
+                                        <span class="attachment-name">
+                                            {{ attachment.file.name|cut:"chat_files/" }}
+                                        </span>
+                                        {% with attachment_name=attachment.file.name|lower %}
+                                            {% if ".jpg" in attachment_name or ".jpeg" in attachment_name or ".png" in attachment_name or ".gif" in attachment_name or ".webp" in attachment_name or ".bmp" in attachment_name or ".svg" in attachment_name %}
+                                                <a
+                                                    href="{{ attachment.file.url }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="attachment-action attachment-view"
+                                                >
+                                                    View
+                                                </a>
+                                            {% else %}
+                                                <a
+                                                    href="{{ attachment.file.url }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="attachment-action attachment-open"
+                                                >
+                                                    Open
+                                                </a>
+                                            {% endif %}
+                                        {% endwith %}
+                                        <a
+                                            href="{{ attachment.file.url }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="attachment-action attachment-download"
+                                            download
+                                        >
+                                            Download
+                                        </a>
+                                    </div>
+
+                                {% endfor %}
+
+                                {% if msg.is_edited %}
+
+                                    <small class="text-muted">
+
+                                        (edited)
+
+                                    </small>
+
+                                {% endif %}
+
+                            </div>
+
+                            <small>
+
+                                {{ msg.timestamp|date:"h:i A" }}
+
+                            </small>
+
+                        </div>
+
+                        <img
+                            src="{{ msg.user.profile.profile_image.url }}"
+                            class="rounded-circle ms-2"
+                            width="40"
+                            height="40"
+                        >
+
+                    </div>
+
+                    {% else %}
+
+                    <div
+                        class="other-message d-flex mb-3"
+                        id="chat-message-{{ msg.id }}">
+
+                        <img
+                            src="{{ msg.user.profile.profile_image.url }}"
+                            class="rounded-circle me-2"
+                            width="40"
+                            height="40"
+                        >
+
+                        <div>
+
+                            <strong>
+
+                                {{ msg.user.username }}
+
+                            </strong>
+
+                            <div
+                                class="message"
+                                id="message-{{ msg.id }}"
+                                data-edited="{% if msg.is_edited %}true{% else %}false{% endif %}"
+                                data-attachment-url="{% with attachment=msg.attachments.first %}{% if attachment %}{{ attachment.file.url }}{% endif %}{% endwith %}"
+                                data-attachment-name="{% with attachment=msg.attachments.first %}{% if attachment %}{{ attachment.file.name|cut:'chat_files/' }}{% endif %}{% endwith %}"
+                            >
+
+                                {% if msg.message %}
+
+                                    {{ msg.message }}
+
+                                {% endif %}
+
+                                {% for attachment in msg.attachments.all %}
+
+                                    <div class="message-attachment">
+                                        <span class="attachment-name">
+                                            {{ attachment.file.name|cut:"chat_files/" }}
+                                        </span>
+                                        {% with attachment_name=attachment.file.name|lower %}
+                                            {% if ".jpg" in attachment_name or ".jpeg" in attachment_name or ".png" in attachment_name or ".gif" in attachment_name or ".webp" in attachment_name or ".bmp" in attachment_name or ".svg" in attachment_name %}
+                                                <a
+                                                    href="{{ attachment.file.url }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="attachment-action attachment-view"
+                                                >
+                                                    View
+                                                </a>
+                                            {% else %}
+                                                <a
+                                                    href="{{ attachment.file.url }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="attachment-action attachment-open"
+                                                >
+                                                    Open
+                                                </a>
+                                            {% endif %}
+                                        {% endwith %}
+                                        <a
+                                            href="{{ attachment.file.url }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="attachment-action attachment-download"
+                                            download
+                                        >
+                                            Download
+                                        </a>
+                                    </div>
+
+                                {% endfor %}
+
+                                {% if msg.is_edited %}
+
+                                    <small class="text-muted">
+
+                                        (edited)
+
+                                    </small>
+
+                                {% endif %}
+
+                            </div>
+
+                            <small>
+
+                                {{ msg.timestamp|date:"h:i A" }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+                {% empty %}
+
+                    <div class="text-center py-5">
+
+                        <h1>
+
+                            💬
+
+                        </h1>
+
+                        <h4>
+
+                            No messages yet
+
+                        </h4>
+
+                        <p class="text-muted">
+
+                            Start the conversation by sending your first message.
+
+                        </p>
+
+                    </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div id="typing-status" class="typing-status"></div>
+
+        <div class="chat-composer mt-3">
+
+            <div class="chat-input-bar">
+
+                <div class="chat-tools">
+
+                    <div class="emoji-picker-wrap">
+
+                        <button
+                            class="btn chat-tool-button"
+                            id="emoji-button"
+                            type="button"
+                            aria-label="Open emoji picker">
+                            😊
+                        </button>
+
+                        <div id="emoji-picker" class="emoji-picker d-none">
+                            <button type="button" class="emoji-option">😀</button>
+                            <button type="button" class="emoji-option">😁</button>
+                            <button type="button" class="emoji-option">😂</button>
+                            <button type="button" class="emoji-option">😊</button>
+                            <button type="button" class="emoji-option">😍</button>
+                            <button type="button" class="emoji-option">😎</button>
+                            <button type="button" class="emoji-option">😉</button>
+                            <button type="button" class="emoji-option">🤗</button>
+                            <button type="button" class="emoji-option">👍</button>
+                            <button type="button" class="emoji-option">👏</button>
+                            <button type="button" class="emoji-option">🙏</button>
+                            <button type="button" class="emoji-option">🔥</button>
+                            <button type="button" class="emoji-option">❤️</button>
+                            <button type="button" class="emoji-option">🎉</button>
+                            <button type="button" class="emoji-option">🤝</button>
+                            <button type="button" class="emoji-option">😢</button>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn chat-tool-button"
+                        id="file-button"
+                        type="button"
+                        aria-label="Attach file">
+                        📎
+                    </button>
+
+                    <input
+                        type="file"
+                        id="file-input"
+                        hidden
+                        accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.txt,.zip">
+
+                </div>
+
+                <div class="chat-entry">
+
+                    <input
+                        type="text"
+                        id="message-input"
+                        class="form-control chat-message-input"
+                        placeholder="Type your message...">
+
+                </div>
+
+                <button
+                    id="upload-button"
+                    class="btn btn-success">
+
+                    Upload
+
+                </button>
+
+                <button
+                    id="send-button"
+                    class="btn btn-primary">
+
+                    Send
+
+                </button>
+
+            </div>
+
+            <div
+                id="file-name"
+                class="file-name"
+                aria-live="polite">
+                No file selected
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% load static %}
+
+<script src="{% static 'js/room.js' %}"></script>
+
+{% endblock %}

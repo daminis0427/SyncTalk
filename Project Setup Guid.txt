@@ -1,0 +1,323 @@
+=========================================================
+        REAL-TIME CHAT APPLICATION
+                SETUP GUIDE
+=========================================================
+
+Developer : Durgesh Shewale
+Technology : Python, Django, Django Channels, Bootstrap,
+             JavaScript, SQLite
+
+=========================================================
+SYSTEM REQUIREMENTS
+=========================================================
+
+1. Windows 10 / Windows 11
+2. Python 3.13 or later
+3. Visual Studio Code
+4. Internet Connection (for installing packages)
+
+=========================================================
+STEP 1 : EXTRACT PROJECT
+=========================================================
+
+Extract the ZIP file.
+
+Open the extracted folder in Visual Studio Code.
+
+Example:
+
+Real-Time-Chat/
+│
+├── chat/
+├── chatproject/
+├── static/
+├── templates/
+├── manage.py
+├── requirements.txt
+└── README.md
+
+=========================================================
+STEP 2 : OPEN TERMINAL
+=========================================================
+
+Open VS Code
+
+Click:
+
+Terminal
+↓
+
+New Terminal
+
+=========================================================
+STEP 3 : CREATE VIRTUAL ENVIRONMENT
+=========================================================
+
+Run the following command:
+
+python -m venv venv
+
+Wait until the process completes.
+
+A new folder named "venv" will be created.
+
+=========================================================
+STEP 4 : ACTIVATE VIRTUAL ENVIRONMENT
+=========================================================
+
+Windows Command Prompt:
+
+venv\Scripts\activate
+
+Windows PowerShell:
+
+venv\Scripts\Activate.ps1
+
+If PowerShell shows an execution policy error, run:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Then activate again:
+
+venv\Scripts\Activate.ps1
+
+After activation you should see:
+
+(venv)
+
+before the terminal path.
+
+=========================================================
+STEP 5 : INSTALL REQUIRED PACKAGES
+=========================================================
+
+Run:
+
+pip install -r requirements.txt
+
+Wait until all packages are installed.
+
+=========================================================
+STEP 6 : CREATE DATABASE
+=========================================================
+
+Run:
+
+python manage.py makemigrations
+
+After that run:
+
+python manage.py migrate
+
+This will automatically create a new SQLite database
+(db.sqlite3).
+
+=========================================================
+STEP 7 : CREATE ADMIN USER
+=========================================================
+
+Run:
+
+python manage.py createsuperuser
+
+Example:
+
+Username:
+admin
+
+Email:
+admin@gmail.com
+
+Password:
+admin12345
+
+Confirm Password:
+admin12345
+
+After successful creation you will see:
+
+Superuser created successfully.
+
+=========================================================
+STEP 8 : START SERVER
+=========================================================
+
+Run:
+
+python manage.py runserver
+
+If everything is correct you will see:
+
+Starting development server at:
+
+http://127.0.0.1:8000/
+
+=========================================================
+STEP 9 : OPEN PROJECT
+=========================================================
+
+Open your browser and visit:
+
+http://127.0.0.1:8000/
+
+=========================================================
+STEP 10 : LOGIN TO ADMIN PANEL
+=========================================================
+
+Open:
+
+http://127.0.0.1:8000/admin/
+
+Login using the superuser account created earlier.
+
+=========================================================
+STEP 11 : CREATE A CHAT ROOM
+=========================================================
+
+Login to the application.
+
+Create a new chat room.
+
+Example:
+
+Python
+
+Django
+
+JavaScript
+
+=========================================================
+STEP 12 : CREATE ANOTHER USER
+=========================================================
+
+Register another account.
+
+Example:
+
+Username:
+rahul
+
+Password:
+rahul123
+
+=========================================================
+STEP 13 : TEST REAL-TIME CHAT
+=========================================================
+
+Open two browser windows.
+
+Window 1:
+Login as Admin
+
+Window 2:
+Login as Rahul
+
+Join the same room.
+
+Test the following features:
+
+✓ Send Messages
+
+✓ Typing Indicator
+
+✓ Online Users
+
+✓ Edit Messages
+
+✓ Delete Messages
+
+✓ Emoji Picker
+
+✓ Upload Files
+
+✓ Download Files
+
+✓ Image Preview
+
+✓ Dark Mode
+
+✓ Dashboard
+
+=========================================================
+IF YOU GET ANY ERROR
+=========================================================
+
+Activate Virtual Environment again:
+
+venv\Scripts\activate
+
+Install missing package:
+
+pip install package_name
+
+Example:
+
+pip install Pillow
+
+pip install channels
+
+pip install daphne
+
+=========================================================
+STOP SERVER
+=========================================================
+
+Press:
+
+CTRL + C
+
+=========================================================
+PROJECT FEATURES
+=========================================================
+
+✓ User Authentication
+
+✓ Profile Management
+
+✓ Profile Picture Upload
+
+✓ Create Chat Rooms
+
+✓ Search Chat Rooms
+
+✓ Real-Time Chat
+
+✓ Online Users
+
+✓ Typing Indicator
+
+✓ Edit Messages
+
+✓ Delete Messages
+
+✓ Emoji Picker
+
+✓ File Upload
+
+✓ Image Preview
+
+✓ File Download
+
+✓ Dashboard
+
+✓ Analytics
+
+✓ Charts
+
+✓ Dark Mode
+
+✓ Responsive UI
+
+=========================================================
+THANK YOU
+=========================================================
+
+Thank you for using this project.
+
+If you face any issue during setup,
+please contact the project developer 😁.
+
+Developer:
+Durgesh Shewale
+
+=========================================================
