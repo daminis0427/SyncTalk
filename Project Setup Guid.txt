@@ -1,14 +1,14 @@
 =========================================================
-        REAL-TIME CHAT APPLICATION
+       SYNCTALK APPLICATION
                 SETUP GUIDE
 =========================================================
 
-Developer : Durgesh Shewale
+Developer : Damini SOnawane
 Technology : Python, Django, Django Channels, Bootstrap,
              JavaScript, SQLite
 
 =========================================================
-SYSTEM REQUIREMENTS
+
 =========================================================
 
 1. Windows 10 / Windows 11
@@ -318,6 +318,6 @@ If you face any issue during setup,
 please contact the project developer 😁.
 
 Developer:
-Durgesh Shewale
+Damini Sonawane
 
 =========================================================
